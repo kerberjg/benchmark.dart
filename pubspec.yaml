@@ -1,0 +1,16 @@
+name: benchmark
+description: A full featured library for writing and running Dart benchmarks.
+version: 0.0.1
+homepage: https://gitlab.com/wolfenrain/benchmark
+
+environment:
+  sdk: ">=2.7.0 <3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  pedantic: ^1.8.0+1
