@@ -1,17 +1,49 @@
+/// A full featured library for writing and running Dart benchmarks.
 library benchmark;
 
 import 'dart:async';
+
+import 'package:meta/meta.dart';
 
 part './src/benchmark_runner.dart';
 part './src/group_entry.dart';
 
 GroupEntry _g = GroupEntry('', null);
 
-void group(String name, void Function() callback) => _g.group(name, callback);
-
-void benchmark(String name, void Function() callback, {int iterations = 10}) {
-  _g.benchmark(name, callback, iterations: iterations);
+/// Creates a new benchmark with the given [name] and [callback].
+///
+/// A benchmark will run for a certain [duration], it will execute the [callback]
+/// times the amount of [iterations]. That is one execution call, and the time it takes to execute
+/// will then be added to the elapsed time.
+///
+/// When the elapsed time is equal or greater than the [duration] it will stop and calculate the benchmark time:
+/// `performanceTime = elapsedTime / whileIterationsDone`
+///
+/// See [BenchmarkRunner.measureFor] for the implementation.
+///
+/// The [name] will be added to the names of any surrounding
+/// [group]s.
+///
+/// If [iterations] is passed, it will be used as the amount of iterations this
+/// benchmark will use for execution, by default it will be 10 iterations.
+///
+/// If [duration] is passed, it will be used as the time that the benchmark has to run,
+/// it will execute the benchmark as long as the time hasn't passed, by default it will be 2 seconds.
+void benchmark(
+  String name,
+  void Function() callback, {
+  int iterations = 10,
+  Duration duration = const Duration(seconds: 2),
+}) {
+  _g.benchmark(name, callback, iterations: iterations, duration: duration);
 }
+
+/// Creates a group of benchmarks.
+///
+/// A group's name is included in the names of any benchmarks
+/// or sub-groups it contains. [setUp]/[setUpEach] and [tearDown]/[tearDownEach] are also scoped
+/// to the containing group.
+void group(String name, void Function() callback) => _g.group(name, callback);
 
 /// Registers a function to be run before the benchmarks.
 ///
@@ -109,3 +141,6 @@ void _report(Map<String, dynamic> data, [int indent = 0]) {
 }
 
 void report() => _report(_g._measure());
+
+@visibleForTesting
+void reset() => _g = GroupEntry('', null);

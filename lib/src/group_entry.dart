@@ -19,6 +19,22 @@ class GroupEntry {
 
   GroupEntry(this.name, this._parent);
 
+  void benchmark(
+    String name,
+    void Function() callback, {
+    int iterations = 10,
+    Duration duration = const Duration(seconds: 2),
+  }) {
+    final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
+    zonedGroup._benchmarks.add(BenchmarkRunner(
+      name,
+      zonedGroup,
+      callback,
+      iterations: iterations,
+      duration: duration,
+    ));
+  }
+
   void group(String name, void Function() callback) {
     final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
     final group = GroupEntry(name, zonedGroup);
@@ -56,49 +72,41 @@ class GroupEntry {
     zonedGroup._tearDownAlls.add(callback);
   }
 
-  void benchmark(
-    String name,
-    void Function() callback, {
-    int iterations = 10,
-  }) {
-    final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
-    zonedGroup._benchmarks.add(BenchmarkRunner(
-      name,
-      zonedGroup,
-      callback,
-      iterations: iterations,
-    ));
-  }
-
-  void _setUpAll(GroupEntry forGroup) {
-    if (forGroup._parent != null) {
-      _setUpAll(forGroup._parent);
-    }
-    for (final setUpAll in forGroup._setUpAlls) {
+  void _setUpAll() {
+    for (final setUpAll in _setUpAlls) {
       setUpAll();
     }
+
+    for (final group in _groups) {
+      group._setUpAll();
+    }
   }
 
-  void _tearDownAll(GroupEntry forGroup) {
-    for (final tearDownAll in forGroup._tearDownAlls) {
+  Map<String, dynamic> _benchmark() {
+    final report = <String, dynamic>{};
+    for (final benchmark in _benchmarks) {
+      report[benchmark.name] = benchmark.measure();
+    }
+    for (final group in _groups) {
+      report[group.name] = group._benchmark();
+    }
+    return report;
+  }
+
+  void _tearDownAll() {
+    for (final tearDownAll in _tearDownAlls) {
       tearDownAll();
     }
-    if (forGroup._parent != null) {
-      _tearDownAll(forGroup._parent);
+
+    for (final group in _groups) {
+      group._tearDownAll();
     }
   }
 
   Map<String, dynamic> _measure() {
-    // TODO: The order of setUpAll and tearDownAll is not properly done.
-    final report = <String, dynamic>{};
-    _setUpAll(this);
-    for (final benchmark in _benchmarks) {
-      report[benchmark.name] = benchmark.measure();
-    }
-    _tearDownAll(this);
-    for (final group in _groups) {
-      report[group.name] = group._measure();
-    }
+    _setUpAll();
+    final report = _benchmark();
+    _tearDownAll();
     return report;
   }
 }

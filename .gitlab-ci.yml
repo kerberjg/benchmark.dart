@@ -64,7 +64,7 @@ tag:
         "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/repository/tags"
   environment:
     name: pub-dev-plugin
-    url: https://pub.dev/packages/dartlin
+    url: https://pub.dev/packages/benchmark
   when: manual
   only:
     refs:

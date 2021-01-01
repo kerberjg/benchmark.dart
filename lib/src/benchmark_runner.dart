@@ -9,12 +9,16 @@ class BenchmarkRunner {
 
   final int iterations;
 
+  final Duration duration;
+
   BenchmarkRunner(
     this.name,
     this._group,
     this.benchmark, {
     this.iterations = 10,
-  });
+    this.duration = const Duration(seconds: 2),
+  })  : assert(iterations != null),
+        assert(duration != null);
 
   void warmup() => run();
 
@@ -78,7 +82,7 @@ class BenchmarkRunner {
       elapsed = watch.elapsedMicroseconds;
       iter++;
     }
-    return elapsed / iter;
+    return iter == 0 ? 0 : elapsed / iter;
   }
 
   double measure() {
@@ -88,7 +92,7 @@ class BenchmarkRunner {
     measureFor(warmup, 100);
 
     // Run the benchmark for at least 2000ms.
-    var result = measureFor(exercise, 2000);
+    var result = measureFor(exercise, duration.inMilliseconds);
 
     tearDown(_group);
 

@@ -80,3 +80,12 @@ void main() {
   });
 }
 ```
+
+## Running benchmarks
+
+`benchmark` comes with a simple executable to automatically run all your benchmarks:
+```bash
+pub run benchmark
+```
+
+See the `--help` flag for more information.
