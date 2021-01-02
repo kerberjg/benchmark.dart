@@ -18,7 +18,7 @@ void main() {
         duration: Duration(seconds: 3),
       );
 
-      benchmark.report();
+      benchmark.measure();
 
       expect(watch.elapsedMilliseconds, greaterThanOrEqualTo(3000));
     });
@@ -39,7 +39,7 @@ void main() {
         benchmark.benchmark('benchmark', () {}, iterations: 0);
       });
 
-      benchmark.report();
+      benchmark.measure();
 
       expect(result['firstSetUpAll'], equals(1),
           reason: 'The first setUpAll should be called once');
@@ -62,7 +62,7 @@ void main() {
         benchmark.benchmark('benchmark', () {}, iterations: 0);
       });
 
-      benchmark.report();
+      benchmark.measure();
 
       expect(result['firstSetUp'], equals(1),
           reason: 'The first setUp should be called once');
@@ -89,7 +89,7 @@ void main() {
     //       );
     //     });
 
-    //     benchmark.report();
+    //     benchmark.measure();
 
     //     expect(result['firstSetUpEach'], 714811,
     //         reason: 'The first setUpEach should be called 714811 times');
@@ -113,7 +113,7 @@ void main() {
         benchmark.benchmark('benchmark', () {}, iterations: 0);
       });
 
-      benchmark.report();
+      benchmark.measure();
 
       expect(result['firstTearDownAll'], equals(1),
           reason: 'The first tearDownAll should be called once');
@@ -137,7 +137,7 @@ void main() {
         benchmark.benchmark('benchmark', () {}, iterations: 0);
       });
 
-      benchmark.report();
+      benchmark.measure();
 
       expect(result['firstTearDown'], equals(1),
           reason: 'The first tearDown should be called once');

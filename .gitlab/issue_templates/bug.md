@@ -10,12 +10,6 @@
 <!-- This one is very important, please be very precise in how we can reproduce this bug -->
 <!-- If possible please report steps based on the example from this plugin! -->
 
-# Flutter doctor output
-<!-- Execute in a terminal and put output into code block below -->
-```
-Output of: flutter doctor -v
-```
-
 # More environment information
 <!--
 Create a list of more environment information, like:
@@ -25,7 +19,7 @@ Create a list of more environment information, like:
 # Log information
 <!-- If you have any debug / error logging, please fill it here within the code block below -->
 ```
-Enter log information in this code block
+You can use the --verbose flag for more log information.
 ```
 
 # More information

@@ -1,12 +1,8 @@
 /// A full featured library for writing and running Dart benchmarks.
 library benchmark;
 
-import 'dart:async';
-
 import 'package:meta/meta.dart';
-
-part './src/benchmark_runner.dart';
-part './src/group_entry.dart';
+import './src/group_entry.dart';
 
 GroupEntry _g = GroupEntry('', null);
 
@@ -17,9 +13,7 @@ GroupEntry _g = GroupEntry('', null);
 /// will then be added to the elapsed time.
 ///
 /// When the elapsed time is equal or greater than the [duration] it will stop and calculate the benchmark time:
-/// `performanceTime = elapsedTime / whileIterationsDone`
-///
-/// See [BenchmarkRunner.measureFor] for the implementation.
+/// `performanceTime = elapsedTime / whileIterationsDone`.
 ///
 /// The [name] will be added to the names of any surrounding
 /// [group]s.
@@ -119,28 +113,8 @@ void tearDownEach(void Function() callback) => _g.tearDownEach(callback);
 /// prohibitively slow.
 void tearDownAll(void Function() callback) => _g.tearDownAll(callback);
 
-void _report(Map<String, dynamic> data, [int indent = 0]) {
-  final leftPad = ''.padLeft(indent);
-  for (final key in data.keys) {
-    final value = data[key];
-    if (value is Map) {
-      print('$leftPad$key:');
-      _report(data[key], ++indent);
-    } else {
-      final duration = Duration(microseconds: value.toInt());
-      print('$leftPad$key:');
-      print('$leftPad μs: ${duration.inMicroseconds}');
-      if (duration.inMilliseconds > 0) {
-        print('$leftPad ms: ${duration.inMilliseconds}');
-      }
-      if (duration.inSeconds > 0) {
-        print('$leftPad s: ${duration.inSeconds}');
-      }
-    }
-  }
-}
-
-void report() => _report(_g._measure());
+@visibleForTesting
+void measure() => _g.measure();
 
 @visibleForTesting
 void reset() => _g = GroupEntry('', null);

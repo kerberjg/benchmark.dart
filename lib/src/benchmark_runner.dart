@@ -1,4 +1,4 @@
-part of benchmark;
+import 'group_entry.dart';
 
 class BenchmarkRunner {
   final String name;
@@ -29,63 +29,77 @@ class BenchmarkRunner {
   }
 
   void setUp(GroupEntry forGroup) {
-    if (forGroup._parent != null) {
-      setUp(forGroup._parent);
+    if (forGroup.parent != null) {
+      setUp(forGroup.parent);
     }
-    for (final setUp in forGroup._setUps) {
+    for (final setUp in forGroup.setUps) {
       setUp();
     }
   }
 
   void setUpEach(GroupEntry forGroup) {
-    if (forGroup._parent != null) {
-      setUpEach(forGroup._parent);
+    if (forGroup.parent != null) {
+      setUpEach(forGroup.parent);
     }
-    for (final setUpEach in forGroup._setUpEachs) {
+    for (final setUpEach in forGroup.setUpEachs) {
       setUpEach();
     }
   }
 
   void tearDown(GroupEntry forGroup) {
-    for (final tearDown in forGroup._tearDowns) {
+    for (final tearDown in forGroup.tearDowns) {
       tearDown();
     }
-    if (forGroup._parent != null) {
-      tearDown(forGroup._parent);
+    if (forGroup.parent != null) {
+      tearDown(forGroup.parent);
     }
   }
 
   void tearDownEach(GroupEntry forGroup) {
-    for (final tearDownEach in forGroup._tearDownEachs) {
+    for (final tearDownEach in forGroup.tearDownEachs) {
       tearDownEach();
     }
-    if (forGroup._parent != null) {
-      tearDownEach(forGroup._parent);
+    if (forGroup.parent != null) {
+      tearDownEach(forGroup.parent);
     }
   }
 
-  double measureFor(Function f, int minimumMillis) {
+  Map<String, dynamic> measureFor(Function f, int minimumMillis) {
     var minimumMicros = minimumMillis * 1000,
-        iter = 0,
+        rounds = 0,
         watch = Stopwatch(),
-        elapsed = 0;
+        elapsed = 0,
+        error;
 
-    while (elapsed < minimumMicros) {
-      setUpEach(_group);
+    try {
+      while (elapsed < minimumMicros) {
+        setUpEach(_group);
 
-      watch.start();
-      f();
+        watch.start();
+        f();
+        watch.stop();
+
+        tearDownEach(_group);
+
+        elapsed = watch.elapsedMicroseconds;
+        rounds++;
+      }
+    } catch (err) {
+      error = err;
       watch.stop();
-
-      tearDownEach(_group);
-
-      elapsed = watch.elapsedMicroseconds;
-      iter++;
     }
-    return iter == 0 ? 0 : elapsed / iter;
+
+    return {
+      'rounds': rounds,
+      'elapsed': elapsed,
+      'measure': rounds == 0 ? 0 : elapsed / rounds,
+      'iterations': iterations,
+      'isFailure': error != null,
+      'error': error.toString(),
+    };
   }
 
-  double measure() {
+  Map<String, dynamic> measure() {
     setUp(_group);
 
     // Warmup for at least 100ms. Discard result.

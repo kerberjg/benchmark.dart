@@ -1,23 +1,28 @@
-part of benchmark;
+import 'dart:async';
+import 'dart:convert';
+
+import './benchmark_runner.dart';
+
+var _hasNoCallback = true;
 
 class GroupEntry {
   final String name;
 
-  final GroupEntry _parent;
+  final GroupEntry parent;
 
-  final List<GroupEntry> _groups = [];
+  final List<GroupEntry> groups = [];
 
-  final List<BenchmarkRunner> _benchmarks = [];
+  final List<BenchmarkRunner> benchmarks = [];
 
-  final List<void Function()> _setUps = [];
-  final List<void Function()> _setUpEachs = [];
-  final List<void Function()> _setUpAlls = [];
+  final List<void Function()> setUps = [];
+  final List<void Function()> setUpEachs = [];
+  final List<void Function()> setUpAlls = [];
 
-  final List<void Function()> _tearDowns = [];
-  final List<void Function()> _tearDownEachs = [];
-  final List<void Function()> _tearDownAlls = [];
+  final List<void Function()> tearDowns = [];
+  final List<void Function()> tearDownEachs = [];
+  final List<void Function()> tearDownAlls = [];
 
-  GroupEntry(this.name, this._parent);
+  GroupEntry(this.name, this.parent);
 
   void benchmark(
     String name,
@@ -26,84 +31,102 @@ class GroupEntry {
     Duration duration = const Duration(seconds: 2),
   }) {
     final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
-    zonedGroup._benchmarks.add(BenchmarkRunner(
+    zonedGroup.benchmarks.add(BenchmarkRunner(
       name,
       zonedGroup,
       callback,
       iterations: iterations,
       duration: duration,
     ));
+
+    if (Zone.current[#test.group] == null && _hasNoCallback) {
+      _hasNoCallback = false;
+      if (String.fromEnvironment('benchmark') == 'true') {
+        Future.delayed(Duration(milliseconds: 100)).then((_) {
+          print(jsonEncode(measure()));
+        });
+      }
+    }
   }
 
   void group(String name, void Function() callback) {
     final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
     final group = GroupEntry(name, zonedGroup);
     runZoned(callback, zoneValues: {#test.group: group});
-    zonedGroup._groups.add(group);
+    zonedGroup.groups.add(group);
+
+    if (Zone.current[#test.group] == null && _hasNoCallback) {
+      _hasNoCallback = false;
+      if (String.fromEnvironment('benchmark') == 'true') {
+        Future.delayed(Duration(milliseconds: 100)).then((_) {
+          print(jsonEncode(measure()));
+        });
+      }
+    }
   }
 
   void setUp(void Function() callback) {
     final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
-    zonedGroup._setUps.add(callback);
+    zonedGroup.setUps.add(callback);
   }
 
   void setUpEach(void Function() callback) {
     final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
-    zonedGroup._setUpEachs.add(callback);
+    zonedGroup.setUpEachs.add(callback);
   }
 
   void setUpAll(void Function() callback) {
     final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
-    zonedGroup._setUpAlls.add(callback);
+    zonedGroup.setUpAlls.add(callback);
   }
 
   void tearDown(void Function() callback) {
     final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
-    zonedGroup._tearDowns.add(callback);
+    zonedGroup.tearDowns.add(callback);
   }
 
   void tearDownEach(void Function() callback) {
     final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
-    zonedGroup._tearDownEachs.add(callback);
+    zonedGroup.tearDownEachs.add(callback);
   }
 
   void tearDownAll(void Function() callback) {
     final GroupEntry zonedGroup = Zone.current[#test.group] ?? this;
-    zonedGroup._tearDownAlls.add(callback);
+    zonedGroup.tearDownAlls.add(callback);
   }
 
   void _setUpAll() {
-    for (final setUpAll in _setUpAlls) {
+    for (final setUpAll in setUpAlls) {
       setUpAll();
     }
 
-    for (final group in _groups) {
+    for (final group in groups) {
       group._setUpAll();
+    }
+  }
+
+  void _tearDownAll() {
+    for (final tearDownAll in tearDownAlls) {
+      tearDownAll();
+    }
+
+    for (final group in groups) {
+      group._tearDownAll();
     }
   }
 
   Map<String, dynamic> _benchmark() {
     final report = <String, dynamic>{};
-    for (final benchmark in _benchmarks) {
+    for (final benchmark in benchmarks) {
       report[benchmark.name] = benchmark.measure();
     }
-    for (final group in _groups) {
-      report[group.name] = group._benchmark();
+    for (final group in groups) {
+      report[group.name] = {'isGroup': true, ...group._benchmark()};
     }
     return report;
   }
 
-  void _tearDownAll() {
-    for (final tearDownAll in _tearDownAlls) {
-      tearDownAll();
-    }
-
-    for (final group in _groups) {
-      group._tearDownAll();
-    }
-  }
-
-  Map<String, dynamic> _measure() {
+  Map<String, dynamic> measure() {
     _setUpAll();
     final report = _benchmark();
     _tearDownAll();
