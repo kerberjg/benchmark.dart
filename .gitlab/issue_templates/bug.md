@@ -23,7 +23,7 @@ You can use the --verbose flag for more log information.
 ```
 
 # More information
-<!-- Do you have any other usefull information about this bug report? Please write it down here -->
+<!-- Do you have any other useful information about this bug report? Please write it down here -->
 <!-- Possible helpful information: references to other sites/repositories -->
 
 <!-- DO NOT CHANGE ANYTHING BELOW THIS LINE -->

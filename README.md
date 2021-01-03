@@ -40,6 +40,7 @@ void main() {
   });
 }
 ```
+Groups at the same level, with the same name, will be merged into one, allowing for different benchmark setups, without losing the overview in the output.
 
 You can use the `setUp()` and `tearDown()` functions to share code between benchmarks. The `setUp()` callback will run before every benchmark in a group, and `tearDown()` will run after:
 ```dart
@@ -47,16 +48,13 @@ import 'package:benchmark/benchmark.dart';
 
 void main() {
   List<int> list;
-  setUp(() {
-    list = List.generate(100000, (i) => i);
-  });
 
-  tearDown(() {
-    list = null;
-  });
+  setUp(() => list = List.generate(100000, (i) => i));
+
+  tearDown(() => list = null);
 
   benchmark('List(100k).forEach()', () {
-    list.forEach(() {});
+    list.forEach((i) {});
   });
 }
 ```
@@ -67,13 +65,10 @@ import 'package:benchmark/benchmark.dart';
 
 void main() {
   List<int> list;
-  setUpEach(() {
-    list = List.generate(100000, (i) => i);
-  });
 
-  tearDownEach(() {
-    list = null;
-  });
+  setUpEach(() => list = List.generate(100000, (i) => i));
+
+  tearDownEach(() => list = null);
 
   benchmark('List(100k).map()', () {
     list.map((i) => '$i');

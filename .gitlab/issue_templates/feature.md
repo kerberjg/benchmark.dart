@@ -7,7 +7,7 @@
 <!-- What do you propose as a solution? Add as much information as you can! -->
 
 # More information
-<!-- Do you have any other usefull information about this feature report? Please write it down here -->
+<!-- Do you have any other useful information about this feature report? Please write it down here -->
 <!-- Possible helpful information: references to other sites/repositories -->
 
 <!-- DO NOT CHANGE ANYTHING BELOW THIS LINE -->

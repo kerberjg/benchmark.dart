@@ -121,7 +121,11 @@ class GroupEntry {
       report[benchmark.name] = benchmark.measure();
     }
     for (final group in groups) {
-      report[group.name] = {'isGroup': true, ...group._benchmark()};
+      report[group.name] = {
+        'isGroup': true,
+        ...?report[group.name],
+        ...group._benchmark(),
+      };
     }
     return report;
   }

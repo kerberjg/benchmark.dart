@@ -9,11 +9,8 @@ var isVerbose = false;
 final ansiSupport = stdout.supportsAnsiEscapes;
 
 String group(List<List<String>> items) {
-  final keyLength = items.fold(
-        0,
-        (value, item) => value < item[0].length ? item[0].length : value,
-      ) +
-      1;
+  final keyLength =
+      items.fold(0, (v, i) => v < i[0].length ? i[0].length : v) + 1;
   return items.map((item) {
     return '${item.first}:'.padRight(keyLength, ' ') + ' ${item.last}';
   }).join('\n');
@@ -91,6 +88,7 @@ void main(List<String> arguments) async {
   var passedSuites = 0;
   final watch = Stopwatch()..start();
   for (final benchmarkSuite in benchmarkSuites) {
+    final startTime = watch.elapsed;
     final currentPath = benchmarkSuite.path
         .replaceFirst(Directory.current.path, '.')
         .split('/');
@@ -102,18 +100,19 @@ void main(List<String> arguments) async {
 
     try {
       final result = await runBenchmark(benchmarkSuite.path);
+      final endTime = watch.elapsed - startTime;
       if (!checkIfFailed(result)) {
         passedSuites++;
         stdout.write(
-            '\x1B[${len + 10}D${green(black(' DONE '), bg: true)} $path        \n');
+            '\x1B[${len + 10}D${green(black(' DONE '), bg: true)} $path ${grey('(${durationToString(endTime)})')}\n');
       } else {
         stdout.write(
-            '\x1B[${len + 10}D${red(white(' FAILED '), bg: true)} $path        \n');
+            '\x1B[${len + 10}D${red(white(' FAILED '), bg: true)} $path ${grey('(${durationToString(endTime)})')}\n');
       }
       printMap(result, 1);
     } catch (err) {
       stdout.write(
-          '\x1B[${len + 10}D${red(white(' ERROR '), bg: true)} $path        \n');
+          '\x1B[${len + 10}D${red(white(' ERROR '), bg: true)} $path     \n');
       error('$err');
     }
     info('');

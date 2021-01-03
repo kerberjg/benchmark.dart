@@ -18,6 +18,7 @@ class BenchmarkRunner {
     this.iterations = 10,
     this.duration = const Duration(seconds: 2),
   })  : assert(iterations != null),
+        assert(iterations >= 0),
         assert(duration != null);
 
   void warmup() => run();
