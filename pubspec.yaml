@@ -11,6 +11,6 @@ dependencies:
   args: ^1.6.0
 
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
+  test: ^1.15.7
+  coverage: ^0.14.2
   pedantic: ^1.9.2

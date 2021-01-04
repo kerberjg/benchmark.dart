@@ -80,7 +80,7 @@ void main() {
 
 `benchmark` comes with a simple executable to automatically run all your benchmarks:
 ```bash
-dart pub run benchmark
+pub run benchmark
 ```
 
 See the `--help` flag for more information.

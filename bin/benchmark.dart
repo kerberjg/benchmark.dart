@@ -65,14 +65,13 @@ void main(List<String> arguments) async {
       ? Directory.fromUri(uri)
       : Directory(Directory.current.path + '/' + uri.path);
 
-  debug(''.padLeft(stdout.terminalColumns, '-'));
   debug(group([
     ['Dart version', Platform.version],
     ['Location', Platform.script.path],
     ['Working directory', Directory.current.path],
     ['Benchmark directory', directory.path],
   ]));
-  debug(''.padLeft(stdout.terminalColumns, '-'));
+  debug('');
 
   if (!await directory.exists()) {
     return error('Directory $directory does not exist!');
@@ -112,7 +111,7 @@ void main(List<String> arguments) async {
       printMap(result, 1);
     } catch (err) {
       stdout.write(
-          '\x1B[${len + 10}D${red(white(' ERROR '), bg: true)} $path     \n');
+          '[${len + 10}D${red(white(' ERROR '), bg: true)} $path     \n');
       error('$err');
     }
     info('');

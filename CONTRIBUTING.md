@@ -34,7 +34,7 @@ If the contribution doesn't meet these criteria, a maintainer will discuss it wi
 * First of all [file an bug or feature report](https://gitlab.com/wolfenrain/benchmark/issues/new) on this repository.
 * [Fork the project](https://docs.gitlab.com/ee/gitlab-basics/fork-project.html) on Gitlab
 * Clone the forked repository to your local development machine (e.g. `git clone https://gitlab.com/<YOUR_GITLAB_USER>/benchmark.git`)
-* Run `flutter pub get` in the cloned repository to get all the dependencies
+* Run `pub get` in the cloned repository to get all the dependencies
 * Create a new local branch based on issue number from first step (e.g. `git checkout -b 12-new-feature`)
 * Make your changes
 * When committing your changes, make sure to start the commit message with `#<issue-number>` (e.g. `git commit -m '#12 - New Feature added'`)
@@ -44,11 +44,11 @@ If the contribution doesn't meet these criteria, a maintainer will discuss it wi
 # Development Guidelines
 * Documentation should be updated.
 * Example application should be updated.
-* Format the Flutter code accordingly.
+* Format the Dart code accordingly.
 * Note the [`analysis_options.yaml`](https://gitlab.com/wolfenrain/benchmark/-/blob/master/analysis_options.yaml) and write code as stated in this file
 
 # Test generating of `dartdoc`
 * On local development make sure the `dartdoc` program is mentioned in your `$PATH`
-* `dartdoc` can be found here: `<FLUTTER_INSTALL_DIR>/bin/cache/dart-sdk/bin/dartdoc`
+* `dartdoc` can be found here: `<FLUTTER_INSTALL_DIR>/bin/cache/dart-sdk/bin/dartdoc` or here: `<DART_INSTALL_DIR>/bin/dartdoc`
 * Generate docs with the following command: `dartdoc --no-auto-include-dependencies --quiet`
 * Output will be placed into `doc/api/`
