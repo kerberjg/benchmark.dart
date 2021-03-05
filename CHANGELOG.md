@@ -1,3 +1,7 @@
+## 0.3.0
+
+- Stable null safety release.
+
 ## 0.2.1
 
 - Groups with the same name on the same level will be merged together.

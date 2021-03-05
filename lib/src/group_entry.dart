@@ -8,7 +8,7 @@ var _hasNoCallback = true;
 class GroupEntry {
   final String name;
 
-  final GroupEntry parent;
+  final GroupEntry? parent;
 
   final List<GroupEntry> groups = [];
 

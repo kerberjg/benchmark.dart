@@ -5,7 +5,7 @@ import 'package:benchmark/benchmark.dart';
 void main() {
   group('List', () {
     group('factory', () {
-      List<int> list;
+      List<int>? list;
 
       setUp(() => list = List.generate(100000, (i) => i));
 
@@ -20,19 +20,19 @@ void main() {
       });
 
       benchmark('.from(elements, growable: true)', () {
-        List.from(list, growable: true);
+        List.from(list!, growable: true);
       });
 
       benchmark('.from(elements, growable: false)', () {
-        List.from(list, growable: false);
+        List.from(list!, growable: false);
       });
 
       benchmark('.of(elements, growable: true)', () {
-        List.of(list, growable: true);
+        List.of(list!, growable: true);
       });
 
       benchmark('.of(elements, growable: false)', () {
-        List.of(list, growable: false);
+        List.of(list!, growable: false);
       });
 
       benchmark('.empty(growable: true)', () {
@@ -45,26 +45,26 @@ void main() {
     });
 
     group('instance', () {
-      List<int> list;
+      List<int>? list;
 
       setUp(() => list = List.generate(100000, (i) => i));
 
       tearDown(() => list = null);
 
       benchmark('.forEach()', () {
-        list.forEach((i) {});
+        list?.forEach((i) {});
       });
 
       benchmark('.toList(growable: true)', () {
-        list.toList(growable: true);
+        list?.toList(growable: true);
       });
 
       benchmark('.toList(growable: false)', () {
-        list.toList(growable: false);
+        list?.toList(growable: false);
       });
 
       benchmark('operator ...(List)', () {
-        [...list];
+        [...list!];
       });
     });
 

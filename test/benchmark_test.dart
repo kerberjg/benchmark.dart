@@ -2,6 +2,17 @@ import 'package:test/test.dart';
 
 import 'package:benchmark/benchmark.dart' as benchmark;
 
+class DataSet {
+  final _data = <String, int>{};
+
+  void add(String key) {
+    var obj = _data[key] ?? 0;
+    _data[key] = obj + 1;
+  }
+
+  int retrieve(String key) => _data[key] ?? 0;
+}
+
 void main() {
   setUp(() => benchmark.reset());
 
@@ -26,47 +37,41 @@ void main() {
 
   group('setUp methods', () {
     test('The setUpAll should be called in the right order', () {
-      var result = <String, int>{
-        'firstSetUpAll': 0,
-        'secondSetUpAll': 0,
-      };
+      final result = DataSet();
 
-      benchmark.setUpAll(() => result['firstSetUpAll']++);
+      benchmark.setUpAll(() => result.add('firstSetUpAll'));
 
       benchmark.group('sub group', () {
-        benchmark.setUpAll(() => result['secondSetUpAll']++);
+        benchmark.setUpAll(() => result.add('secondSetUpAll'));
 
         benchmark.benchmark('benchmark', () {}, iterations: 0);
       });
 
       benchmark.measure();
 
-      expect(result['firstSetUpAll'], equals(1),
+      expect(result.retrieve('firstSetUpAll'), equals(1),
           reason: 'The first setUpAll should be called once');
-      expect(result['secondSetUpAll'], equals(1),
+      expect(result.retrieve('secondSetUpAll'), equals(1),
           reason: 'The second setUpAll should be called once');
     });
 
     test('The setUp should be called before benchmarks, and for each benchmark',
         () {
-      final result = <String, int>{
-        'firstSetUp': 0,
-        'secondSetUp': 0,
-      };
+      final result = DataSet();
 
-      benchmark.setUp(() => result['firstSetUp']++);
+      benchmark.setUp(() => result.add('firstSetUp'));
 
       benchmark.group('sub group', () {
-        benchmark.setUp(() => result['secondSetUp']++);
+        benchmark.setUp(() => result.add('secondSetUp'));
 
         benchmark.benchmark('benchmark', () {}, iterations: 0);
       });
 
       benchmark.measure();
 
-      expect(result['firstSetUp'], equals(1),
+      expect(result.retrieve('firstSetUp'), equals(1),
           reason: 'The first setUp should be called once');
-      expect(result['secondSetUp'], equals(1),
+      expect(result.retrieve('secondSetUp'), equals(1),
           reason: 'The second setUp should be called once');
     });
 
@@ -100,48 +105,42 @@ void main() {
 
   group('tearDown methods', () {
     test('The tearDownAll should be called in the right order', () {
-      var result = <String, int>{
-        'firstTearDownAll': 0,
-        'secondTearDownAll': 0,
-      };
+      final result = DataSet();
 
-      benchmark.tearDownAll(() => result['firstTearDownAll']++);
+      benchmark.tearDownAll(() => result.add('firstTearDownAll'));
 
       benchmark.group('sub group', () {
-        benchmark.tearDownAll(() => result['secondTearDownAll']++);
+        benchmark.tearDownAll(() => result.add('secondTearDownAll'));
 
         benchmark.benchmark('benchmark', () {}, iterations: 0);
       });
 
       benchmark.measure();
 
-      expect(result['firstTearDownAll'], equals(1),
+      expect(result.retrieve('firstTearDownAll'), equals(1),
           reason: 'The first tearDownAll should be called once');
-      expect(result['secondTearDownAll'], equals(1),
+      expect(result.retrieve('secondTearDownAll'), equals(1),
           reason: 'The second tearDownAll should be called once');
     });
 
     test(
         'The tearDown should be called after benchmarks, and for each benchmark',
         () {
-      final result = <String, int>{
-        'firstTearDown': 0,
-        'secondTearDown': 0,
-      };
+      final result = DataSet();
 
-      benchmark.tearDown(() => result['firstTearDown']++);
+      benchmark.tearDown(() => result.add('firstTearDown'));
 
       benchmark.group('sub group', () {
-        benchmark.tearDown(() => result['secondTearDown']++);
+        benchmark.tearDown(() => result.add('secondTearDown'));
 
         benchmark.benchmark('benchmark', () {}, iterations: 0);
       });
 
       benchmark.measure();
 
-      expect(result['firstTearDown'], equals(1),
+      expect(result.retrieve('firstTearDown'), equals(1),
           reason: 'The first tearDown should be called once');
-      expect(result['secondTearDown'], equals(1),
+      expect(result.retrieve('secondTearDown'), equals(1),
           reason: 'The second tearDown should be called once');
     });
   });

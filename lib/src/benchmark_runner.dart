@@ -31,7 +31,7 @@ class BenchmarkRunner {
 
   void setUp(GroupEntry forGroup) {
     if (forGroup.parent != null) {
-      setUp(forGroup.parent);
+      setUp(forGroup.parent!);
     }
     for (final setUp in forGroup.setUps) {
       setUp();
@@ -40,7 +40,7 @@ class BenchmarkRunner {
 
   void setUpEach(GroupEntry forGroup) {
     if (forGroup.parent != null) {
-      setUpEach(forGroup.parent);
+      setUpEach(forGroup.parent!);
     }
     for (final setUpEach in forGroup.setUpEachs) {
       setUpEach();
@@ -52,7 +52,7 @@ class BenchmarkRunner {
       tearDown();
     }
     if (forGroup.parent != null) {
-      tearDown(forGroup.parent);
+      tearDown(forGroup.parent!);
     }
   }
 
@@ -61,7 +61,7 @@ class BenchmarkRunner {
       tearDownEach();
     }
     if (forGroup.parent != null) {
-      tearDownEach(forGroup.parent);
+      tearDownEach(forGroup.parent!);
     }
   }
 

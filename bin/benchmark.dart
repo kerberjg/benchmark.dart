@@ -10,7 +10,7 @@ final ansiSupport = stdout.supportsAnsiEscapes;
 
 String group(List<List<String>> items) {
   final keyLength =
-      items.fold(0, (v, i) => v < i[0].length ? i[0].length : v) + 1;
+      items.fold<int>(0, (v, i) => v < i[0].length ? i[0].length : v) + 1;
   return items.map((item) {
     return '${item.first}:'.padRight(keyLength, ' ') + ' ${item.last}';
   }).join('\n');
