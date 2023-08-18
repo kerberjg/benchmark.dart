@@ -1,6 +1,14 @@
-import 'group_entry.dart';
+import 'package:benchmark/src/group_entry.dart';
 
 class BenchmarkRunner {
+  BenchmarkRunner(
+    this.name,
+    this._group,
+    this.benchmark, {
+    this.iterations = 10,
+    this.duration = const Duration(seconds: 2),
+  }) : assert(iterations >= 0, 'Iteration has to be a positive value');
+
   final String name;
 
   final GroupEntry _group;
@@ -10,16 +18,6 @@ class BenchmarkRunner {
   final int iterations;
 
   final Duration duration;
-
-  BenchmarkRunner(
-    this.name,
-    this._group,
-    this.benchmark, {
-    this.iterations = 10,
-    this.duration = const Duration(seconds: 2),
-  })  : assert(iterations != null),
-        assert(iterations >= 0),
-        assert(duration != null);
 
   void warmup() => run();
 
@@ -107,7 +105,7 @@ class BenchmarkRunner {
     measureFor(warmup, 100);
 
     // Run the benchmark for at least 2000ms.
-    var result = measureFor(exercise, duration.inMilliseconds);
+    final result = measureFor(exercise, duration.inMilliseconds);
 
     tearDown(_group);
 

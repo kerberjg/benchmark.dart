@@ -1,12 +1,11 @@
-import 'package:test/test.dart';
-
 import 'package:benchmark/benchmark.dart' as benchmark;
+import 'package:test/test.dart';
 
 class DataSet {
   final _data = <String, int>{};
 
   void add(String key) {
-    var obj = _data[key] ?? 0;
+    final obj = _data[key] ?? 0;
     _data[key] = obj + 1;
   }
 
@@ -14,19 +13,19 @@ class DataSet {
 }
 
 void main() {
-  setUp(() => benchmark.reset());
+  setUp(benchmark.reset);
 
   group('benchmark', () {
     test('The duration should be used when passed', () {
       final watch = Stopwatch();
 
-      benchmark.setUp(() => watch.start());
-      benchmark.tearDown(() => watch.stop());
+      benchmark.setUp(watch.start);
+      benchmark.tearDown(watch.stop);
 
       benchmark.benchmark(
         'benchmark',
         () {},
-        duration: Duration(seconds: 3),
+        duration: const Duration(seconds: 3),
       );
 
       benchmark.measure();
@@ -49,10 +48,16 @@ void main() {
 
       benchmark.measure();
 
-      expect(result.retrieve('firstSetUpAll'), equals(1),
-          reason: 'The first setUpAll should be called once');
-      expect(result.retrieve('secondSetUpAll'), equals(1),
-          reason: 'The second setUpAll should be called once');
+      expect(
+        result.retrieve('firstSetUpAll'),
+        equals(1),
+        reason: 'The first setUpAll should be called once',
+      );
+      expect(
+        result.retrieve('secondSetUpAll'),
+        equals(1),
+        reason: 'The second setUpAll should be called once',
+      );
     });
 
     test('The setUp should be called before benchmarks, and for each benchmark',
@@ -69,10 +74,16 @@ void main() {
 
       benchmark.measure();
 
-      expect(result.retrieve('firstSetUp'), equals(1),
-          reason: 'The first setUp should be called once');
-      expect(result.retrieve('secondSetUp'), equals(1),
-          reason: 'The second setUp should be called once');
+      expect(
+        result.retrieve('firstSetUp'),
+        equals(1),
+        reason: 'The first setUp should be called once',
+      );
+      expect(
+        result.retrieve('secondSetUp'),
+        equals(1),
+        reason: 'The second setUp should be called once',
+      );
     });
 
     //   test('The setUpEach should be called before iteration of a benchmark', () {
@@ -117,14 +128,20 @@ void main() {
 
       benchmark.measure();
 
-      expect(result.retrieve('firstTearDownAll'), equals(1),
-          reason: 'The first tearDownAll should be called once');
-      expect(result.retrieve('secondTearDownAll'), equals(1),
-          reason: 'The second tearDownAll should be called once');
+      expect(
+        result.retrieve('firstTearDownAll'),
+        equals(1),
+        reason: 'The first tearDownAll should be called once',
+      );
+      expect(
+        result.retrieve('secondTearDownAll'),
+        equals(1),
+        reason: 'The second tearDownAll should be called once',
+      );
     });
 
     test(
-        'The tearDown should be called after benchmarks, and for each benchmark',
+        '''The tearDown should be called after benchmarks, and for each benchmark''',
         () {
       final result = DataSet();
 
@@ -138,10 +155,16 @@ void main() {
 
       benchmark.measure();
 
-      expect(result.retrieve('firstTearDown'), equals(1),
-          reason: 'The first tearDown should be called once');
-      expect(result.retrieve('secondTearDown'), equals(1),
-          reason: 'The second tearDown should be called once');
+      expect(
+        result.retrieve('firstTearDown'),
+        equals(1),
+        reason: 'The first tearDown should be called once',
+      );
+      expect(
+        result.retrieve('secondTearDown'),
+        equals(1),
+        reason: 'The second tearDown should be called once',
+      );
     });
   });
 }
