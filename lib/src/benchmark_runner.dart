@@ -22,7 +22,7 @@ class BenchmarkRunner {
   void warmup() => run();
 
   void exercise() {
-    for (var i = 0; i < iterations; i++) {
+    for (int i = 0; i < iterations; i++) {
       run();
     }
   }
@@ -106,7 +106,7 @@ class BenchmarkRunner {
     measureFor(warmup, 100);
 
     // Run the benchmark for at least 2000ms.
-    var result = measureFor(exercise, duration.inMilliseconds);
+    final result = measureFor(exercise, duration.inMilliseconds);
 
     tearDown(_group);
 

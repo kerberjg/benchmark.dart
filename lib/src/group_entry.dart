@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import './benchmark_runner.dart';
 
-var _hasNoCallback = true;
+bool _hasNoCallback = true;
 
 class GroupEntry {
   final String name;
