@@ -7,9 +7,10 @@
 
 `benchmark` provides a standard way of writing and running benchmarks in Dart. Inspired by both [benchmark_harness](https://pub.dev/packages/benchmark_harness) and [test](https://pub.dev/packages/test).
 
-## Writing Benchmarks.
+## Writing Benchmarks
 
 Benchmarks are specified using the top-level `benchmark()` function:
+
 ```dart
 import 'package:benchmark/benchmark.dart';
 
@@ -21,6 +22,7 @@ void main() {
 ```
 
 Benchmarks can be grouped together using the `group()` function. Each group's description is added to the beginning of its benchmark's descriptions:
+
 ```dart
 import 'package:benchmark/benchmark.dart';
 
@@ -40,9 +42,11 @@ void main() {
   });
 }
 ```
+
 Groups at the same level, with the same name, will be merged into one, allowing for different benchmark setups, without losing the overview in the output.
 
 You can use the `setUp()` and `tearDown()` functions to share code between benchmarks. The `setUp()` callback will run before every benchmark in a group, and `tearDown()` will run after:
+
 ```dart
 import 'package:benchmark/benchmark.dart';
 
@@ -60,6 +64,7 @@ void main() {
 ```
 
 You can use the `setUpEach()` and `tearDownEach()` functions to share code between iterations of benchmarks. The `setUpEach()` callback will run before every iteration in a benchmark, and `tearDownEach()` will run after:
+
 ```dart
 import 'package:benchmark/benchmark.dart';
 
@@ -79,8 +84,9 @@ void main() {
 ## Running benchmarks
 
 `benchmark` comes with a simple executable to automatically run all your benchmarks:
+
 ```bash
-pub run benchmark
+dart pub run benchmark
 ```
 
 See the `--help` flag for more information.
