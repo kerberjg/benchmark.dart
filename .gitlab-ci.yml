@@ -1,15 +1,15 @@
-image: google/dart:latest
+image: dart:stable
 
 stages:
   - lint
   - test
   - publish
 
-dartdoc:
+dart_doc:
   stage: lint
   script:
-    - pub get
-    - dartdoc --no-auto-include-dependencies --quiet
+    - dart pub get
+    - dart doc .
   only:
     refs:
       - merge_requests
@@ -21,6 +21,7 @@ dartdoc:
 dart_format:
   stage: lint
   script:
+    - dart pub get
     - |
       [ -z "$(dart format . | grep "(0 changed)")" ] && exit 1 || exit 0
   only:
@@ -35,7 +36,7 @@ dart_format:
 dart_analyze:
   stage: lint
   script:
-    - pub get
+    - dart pub get
     - dart analyze
   only:
     refs:
@@ -50,9 +51,9 @@ unit_test:
   stage: test
   script:
     - apt-get update && apt-get install lcov -y
-    - pub get
+    - dart pub get
     - dart pub run test --coverage coverage/
-    - dart pub run coverage:format_coverage -i coverage/test/benchmark_test.dart.vm.json --lcov --out coverage/lcov.info --packages .packages --report-on $(pwd)/lib
+    - dart pub run coverage:format_coverage -i coverage/test/benchmark_test.dart.vm.json --lcov --out coverage/lcov.info --report-on $(pwd)/lib
     - lcov --list ./coverage/lcov.info
   only:
     refs:
@@ -65,11 +66,11 @@ unit_test:
 
 benchmark_test:
   stage: test
-  script: 
-    - pub get
+  script:
+    - dart pub get
     - cd example || exit 1
-    - pub get
-    - pub run benchmark
+    - dart pub get
+    - dart pub run benchmark
   only:
     refs:
       - merge_requests
@@ -107,12 +108,12 @@ tag:
 dry_run_publish:
   stage: publish
   script:
-    - pub get
-    - pub publish --dry-run
+    - dart pub get
+    - dart pub publish --dry-run
   only:
     refs:
       - merge_requests
-      
+
 pub_dev_publish:
   stage: publish
   script:
@@ -136,7 +137,7 @@ pub_dev_publish:
         echo "Missing PUB_DEV_PUBLISH_EXPIRATION environment variable"
         exit 1
       fi
-    - pub get
+    - dart pub get
     - |
       cat <<EOF > ~/.pub-cache/credentials.json
       {
@@ -147,7 +148,7 @@ pub_dev_publish:
         "expiration":${PUB_DEV_PUBLISH_EXPIRATION}
       }
       EOF
-    - pub publish -f
+    - dart pub publish -f
   only:
     refs:
       - /^v.*$/
