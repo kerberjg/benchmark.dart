@@ -1,5 +1,5 @@
 /// A full featured library for writing and running Dart benchmarks.
-library benchmark;
+library;
 
 import 'package:meta/meta.dart';
 import './src/group_entry.dart';

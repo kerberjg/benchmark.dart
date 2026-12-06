@@ -12,7 +12,7 @@ String group(List<List<String>> items) {
   final keyLength =
       items.fold<int>(0, (v, i) => v < i[0].length ? i[0].length : v) + 1;
   return items.map((item) {
-    return '${item.first}:'.padRight(keyLength, ' ') + ' ${item.last}';
+    return '${'${item.first}:'.padRight(keyLength, ' ')} ${item.last}';
   }).join('\n');
 }
 
@@ -63,7 +63,7 @@ void main(List<String> arguments) async {
   final uri = Uri.parse((result['dir'] ?? './benchmark'));
   final directory = uri.hasAbsolutePath
       ? Directory.fromUri(uri)
-      : Directory(Directory.current.path + '/' + uri.path);
+      : Directory('${Directory.current.path}/${uri.path}');
 
   debug(group([
     ['Dart version', Platform.version],
@@ -92,7 +92,7 @@ void main(List<String> arguments) async {
         .replaceFirst(Directory.current.path, '.')
         .split('/');
     final fileName = currentPath.removeLast();
-    final path = '${grey(currentPath.join('/') + '/')}$fileName';
+    final path = '${grey('${currentPath.join('/')}/')}$fileName';
     final len = path.length;
 
     stdout.write('${yellow(black(' RUNNING '), bg: true)} $path');
@@ -165,7 +165,7 @@ void printMap(Map<String, dynamic> map, [int indenting = 0]) {
           debug(group([
             [
               '$padding  Elapsed',
-              '${durationToString(Duration(microseconds: map[key]['elapsed']))}'
+              (durationToString(Duration(microseconds: map[key]['elapsed'])))
             ],
             ['$padding  Rounds', '${map[key]['rounds']}'],
             ['$padding  Iterations', '${map[key]['iterations']}'],

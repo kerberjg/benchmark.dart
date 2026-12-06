@@ -17,9 +17,7 @@ class BenchmarkRunner {
     this.benchmark, {
     this.iterations = 10,
     this.duration = const Duration(seconds: 2),
-  })  : assert(iterations != null),
-        assert(iterations >= 0),
-        assert(duration != null);
+  }) : assert(iterations >= 0);
 
   void warmup() => run();
 
@@ -66,11 +64,12 @@ class BenchmarkRunner {
   }
 
   Map<String, dynamic> measureFor(Function f, int minimumMillis) {
-    var minimumMicros = minimumMillis * 1000,
-        rounds = 0,
-        watch = Stopwatch(),
-        elapsed = 0,
-        error;
+    final minimumMicros = minimumMillis * 1000;
+    final watch = Stopwatch();
+
+    int elapsed = 0;
+    int rounds = 0;
+    Object? error;
 
     try {
       while (elapsed < minimumMicros) {

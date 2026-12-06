@@ -1,21 +1,35 @@
-# Be aware the health of this package is based on these
-# analyse options, we will get the most health points if
-# we do not change anything, see:
-# https://pub.dev/help#health
+include: package:lints/recommended.yaml
 
-# Defines a default set of lint rules enforced for
-# projects at Google. For details and rationale,
-# see https://github.com/dart-lang/pedantic#enabled-lints.
-include: package:pedantic/analysis_options.yaml
+analyzer:
+  exclude:
+    - build/**
+    - lib/**.g.dart
+  strong-mode:
+    implicit-casts: false
+    implicit-dynamic: false
+  errors:
+    unused_import: warning
+    dead_code: warning
+    public_member_api_docs: error
 
-# For lint rules and documentation, see http://dart-lang.github.io/linter/lints.
-# Uncomment to specify additional rules.
+lints:
+  - public_member_api_docs
+  - camel_case_types
+  - camel_case_extensions
+  - file_names
+  - package_names
+  - library_prefixes
+  - non_constant_identifier_names
+  - constant_identifier_names
+  - directives_ordering
+  - curly_braces_in_flow_control_structures
+
+formatter:
+  page_width: 80
+
+# Repo-specific:
 linter:
   rules:
     - unnecessary_brace_in_string_interps
     - non_constant_identifier_names
     - cancel_subscriptions
-
-# analyzer:
-#   exclude:
-#     - path/to/excluded/files/**
